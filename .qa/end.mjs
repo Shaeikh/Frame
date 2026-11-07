@@ -1,0 +1,14 @@
+import puppeteer from "puppeteer-core";
+const out = "/tmp/claude-1000/-home-shaeikh-MovieRecommendation/c678ee66-9288-42ff-b7aa-d360e74d8df3/scratchpad/";
+const browser = await puppeteer.launch({ executablePath: "/home/shaeikh/.cache/ms-playwright/chromium-1254/chrome-linux64/chrome", headless: true, args: ["--no-sandbox"] });
+const page = await browser.newPage();
+await page.setViewport({ width: 1440, height: 900 });
+await page.goto("http://localhost:3000/", { waitUntil: "networkidle2" });
+await page.evaluate(async () => { for (let y = 0; y <= document.body.scrollHeight; y += 300) { window.scrollTo({ top: y, behavior: "instant" }); await new Promise((r) => setTimeout(r, 80)); } window.scrollTo({ top: 1e6, behavior: "instant" }); });
+await new Promise((r) => setTimeout(r, 1200));
+await page.screenshot({ path: out + "end.png" });
+await page.setViewport({ width: 390, height: 844 });
+await page.goto("http://localhost:3000/browse", { waitUntil: "networkidle2" });
+await new Promise((r) => setTimeout(r, 900));
+await page.screenshot({ path: out + "bm.png" });
+await browser.close();

@@ -1,0 +1,12 @@
+import puppeteer from "puppeteer-core";
+const out = "/tmp/claude-1000/-home-shaeikh-MovieRecommendation/c678ee66-9288-42ff-b7aa-d360e74d8df3/scratchpad/";
+const browser = await puppeteer.launch({executablePath:"/home/shaeikh/.cache/ms-playwright/chromium-1254/chrome-linux64/chrome",headless:true,args:["--no-sandbox","--disable-dev-shm-usage"]});
+const page = await browser.newPage();
+const errors=[]; page.on("pageerror",e=>errors.push(e.message)); page.on("console",m=>{if(m.type()==="error")errors.push(m.text())});
+const [,, route="/", name="home", w="1440", h="900", full="0"] = process.argv;
+await page.setViewport({width:+w,height:+h});
+await page.goto("http://localhost:3000"+route,{waitUntil:"networkidle2",timeout:60000});
+await new Promise(r=>setTimeout(r,1800));
+await page.screenshot({path:out+name+".png",fullPage:full==="1"});
+console.log(errors.slice(0,5).join("\n")||"no errors");
+await browser.close();

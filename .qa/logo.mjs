@@ -1,0 +1,10 @@
+import puppeteer from "puppeteer-core";
+const out = "/tmp/claude-1000/-home-shaeikh-MovieRecommendation/c678ee66-9288-42ff-b7aa-d360e74d8df3/scratchpad/";
+const browser = await puppeteer.launch({ executablePath: "/home/shaeikh/.cache/ms-playwright/chromium-1254/chrome-linux64/chrome", headless: true, args: ["--no-sandbox"] });
+const page = await browser.newPage();
+await page.setViewport({ width: 1440, height: 900, deviceScaleFactor: 3 });
+await page.goto("http://localhost:3000/browse", { waitUntil: "networkidle2" });
+await page.addStyleTag({ content: ".wordmark .logo{height:84px !important}" });
+await new Promise((r) => setTimeout(r, 800));
+await page.screenshot({ path: out + "logo.png", clip: { x: 170, y: 5, width: 420, height: 130 } });
+await browser.close();
