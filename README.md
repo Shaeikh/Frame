@@ -57,7 +57,7 @@ The "Your taste" panel on the For You page shows the genre profile behind the re
 ### Setup
 
 ```bash
-git clone <repo-url> && cd MovieRecommendation
+git clone <repo-url> && cd Frame
 npm install
 cp .env.example .env      # then fill in DB credentials and TMDB_API_KEY
 ```
