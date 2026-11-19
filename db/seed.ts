@@ -4,9 +4,10 @@
 //
 // TMDB is the source; MySQL is the system of record. The app only ever reads the
 // stored rows, so this runs once (and again whenever you want fresh scores). It
-// is idempotent: films are upserted by tmdb_id and their genre links rebuilt, so
+// is idempotent: films are updated by tmdb_id (or inserted when new) and their genre links rebuilt, so
 // running it twice never duplicates a row or touches users, ratings or watchlists.
 
+import type { ResultSetHeader, RowDataPacket } from "mysql2";
 import { pool } from "./connection";
 
 type CatalogueMovie = {
@@ -137,18 +138,20 @@ async function fetchCatalogue(genreById: Map<number, string>): Promise<Catalogue
   return catalogue;
 }
 
-async function upsertGenres(genres: Map<string, number>): Promise<Map<string, number>> {
+async function saveGenres(genres: Map<string, number>): Promise<Map<string, number>> {
   for (const [name, tmdbId] of genres) {
-    await pool.execute(
-      `INSERT INTO genres (tmdb_id, name) VALUES (?, ?)
-       ON DUPLICATE KEY UPDATE name = VALUES(name)`,
-      [tmdbId, name]
+    const [updated] = await pool.execute<ResultSetHeader>(
+      "UPDATE genres SET name = ? WHERE tmdb_id = ?",
+      [name, tmdbId]
     );
+    if (updated.affectedRows === 0) {
+      await pool.execute("INSERT INTO genres (tmdb_id, name) VALUES (?, ?)", [tmdbId, name]);
+    }
   }
 
-  const [rows] = await pool.execute<
-    (import("mysql2").RowDataPacket & { id: number; name: string })[]
-  >("SELECT id, name FROM genres");
+  const [rows] = await pool.execute<(RowDataPacket & { id: number; name: string })[]>(
+    "SELECT id, name FROM genres"
+  );
   return new Map(rows.map((row) => [row.name, row.id]));
 }
 
@@ -158,26 +161,15 @@ async function seed(): Promise<void> {
   const genresToWrite = new Map(genreResponse.genres.map((genre) => [genre.name, genre.id]));
 
   const catalogue = await fetchCatalogue(genreById);
-  const genreIds = await upsertGenres(genresToWrite);
+  const genreIds = await saveGenres(genresToWrite);
 
   for (const movie of catalogue) {
-    await pool.execute(
-      `INSERT INTO movies
-         (tmdb_id, title, overview, release_year, runtime, poster_path, backdrop_path,
-          vote_average, vote_count, popularity)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-       ON DUPLICATE KEY UPDATE
-         title = VALUES(title),
-         overview = VALUES(overview),
-         release_year = VALUES(release_year),
-         runtime = VALUES(runtime),
-         poster_path = VALUES(poster_path),
-         backdrop_path = VALUES(backdrop_path),
-         vote_average = VALUES(vote_average),
-         vote_count = VALUES(vote_count),
-         popularity = VALUES(popularity)`,
+    const [updated] = await pool.execute<ResultSetHeader>(
+      `UPDATE movies
+       SET title = ?, overview = ?, release_year = ?, runtime = ?, poster_path = ?,
+           backdrop_path = ?, vote_average = ?, vote_count = ?, popularity = ?
+       WHERE tmdb_id = ?`,
       [
-        movie.tmdbId,
         movie.title,
         movie.overview,
         movie.releaseYear,
@@ -187,11 +179,32 @@ async function seed(): Promise<void> {
         movie.voteAverage,
         movie.voteCount,
         movie.popularity,
+        movie.tmdbId,
       ]
     );
+    if (updated.affectedRows === 0) {
+      await pool.execute(
+        `INSERT INTO movies
+           (tmdb_id, title, overview, release_year, runtime, poster_path, backdrop_path,
+            vote_average, vote_count, popularity)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+        [
+          movie.tmdbId,
+          movie.title,
+          movie.overview,
+          movie.releaseYear,
+          movie.runtime,
+          movie.posterPath,
+          movie.backdropPath,
+          movie.voteAverage,
+          movie.voteCount,
+          movie.popularity,
+        ]
+      );
+    }
 
     const [rows] = await pool.execute<
-      (import("mysql2").RowDataPacket & { id: number })[]
+      (RowDataPacket & { id: number })[]
     >("SELECT id FROM movies WHERE tmdb_id = ?", [movie.tmdbId]);
     const movieId = rows[0]?.id;
     if (!movieId) continue;
