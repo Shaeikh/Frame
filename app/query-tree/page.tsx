@@ -1,6 +1,8 @@
+import Link from "next/link";
 import type { ReactNode } from "react";
 import { groups } from "./data";
 import Erd from "./Erd";
+import ErdChen from "./ErdChen";
 import styles from "./page.module.css";
 
 export const metadata = { title: "Query tree" };
@@ -41,17 +43,31 @@ export default function QueryTreePage() {
         <h1 className={styles.title}>Query tree</h1>
         <p className={styles.lead}>
           Every kind of SQL this project uses, with the real statement, the file it lives in,
-          and what it returned when run against the live database.
+          and what it returned when run against the live database. See every query in the app on
+          the <Link href="/query-list">query list</Link>.
         </p>
         <p className={styles.meta}>
           {groups.length} categories · {total} examples
         </p>
       </header>
 
+      <section id="erd-chen" className={styles.erdSection}>
+        <div className={styles.groupHead}>
+          <span className={styles.badge}>ERD 1</span>
+          <h2>Chen notation</h2>
+        </div>
+        <p className={styles.summary}>
+          Four entities and four relationships. <b>rates</b> and <b>saves</b> are many-to-many, so
+          each becomes a table (<code>ratings</code>, <code>watchlist</code>) keyed by both ids;
+          Session is a weak entity that cannot exist without its User.
+        </p>
+        <ErdChen />
+      </section>
+
       <section id="erd" className={styles.erdSection}>
         <div className={styles.groupHead}>
-          <span className={styles.badge}>ERD</span>
-          <h2>Entity relationship diagram</h2>
+          <span className={styles.badge}>ERD 2</span>
+          <h2>Table level</h2>
         </div>
         <p className={styles.summary}>
           All seven tables as entities. A member has many ratings, watchlist entries and
@@ -64,9 +80,13 @@ export default function QueryTreePage() {
 
       <div className={styles.layout}>
         <nav className={styles.toc} aria-label="Query categories">
+          <a href="#erd-chen">
+            <span className={styles.tocTag}>ERD 1</span>
+            Chen notation
+          </a>
           <a href="#erd">
-            <span className={styles.tocTag}>ERD</span>
-            Diagram
+            <span className={styles.tocTag}>ERD 2</span>
+            Table level
           </a>
           {groups.map((group) => (
             <a key={group.id} href={`#${group.id}`}>

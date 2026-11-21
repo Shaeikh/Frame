@@ -117,7 +117,6 @@ db/
   procedures.sql      stored procedure
   triggers.sql        trigger
   tcl.sql, dcl.sql    transaction and access-control examples
-  QUERY-TREE.md       every query type used (also served at /query-tree)
   seed.ts             TMDB import
 ```
 
