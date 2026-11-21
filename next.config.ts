@@ -1,6 +1,7 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  output: "standalone",
   // Every page reads the session cookie or the database, so nothing is
   // prerendered at build time. This keeps the build independent of MySQL.
   cacheComponents: false,
