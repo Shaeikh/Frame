@@ -1,0 +1,61 @@
+.head { max-width: 46rem; margin-bottom: var(--space-xl); }
+.eyebrow { color: var(--color-accent); font-size: var(--text-xs); letter-spacing: 0.12em; text-transform: uppercase; margin: 0 0 var(--space-xs); }
+.title { font-family: var(--font-display); font-size: var(--text-display-s); margin: 0 0 var(--space-sm); line-height: 1.05; }
+.lead { color: var(--color-muted); font-size: var(--text-lead); margin: 0 0 var(--space-sm); }
+.meta { color: var(--color-muted); font-size: var(--text-sm); margin: 0; }
+
+.layout { display: grid; grid-template-columns: 13rem minmax(0, 1fr); gap: var(--space-xl); align-items: start; }
+.toc { position: sticky; top: 5rem; display: grid; gap: 2px; }
+.toc a { display: flex; align-items: center; gap: var(--space-sm); padding: 8px 10px; border-radius: var(--radius-btn); color: var(--color-muted); font-size: var(--text-sm); text-decoration: none; }
+.toc a:hover { background: var(--color-rule); color: var(--color-ink); }
+.tocTag { font: 600 0.7rem/1 ui-monospace, monospace; color: var(--color-accent); min-width: 2.6rem; }
+
+.groups { display: grid; gap: var(--space-xl); }
+.group { scroll-margin-top: 5rem; }
+.groupHead { display: flex; align-items: center; gap: var(--space-sm); }
+.groupHead h2 { margin: 0; font-size: var(--text-section); line-height: 1.1; }
+.badge { background: var(--color-accent); color: var(--color-accent-ink); font: 700 0.75rem/1 ui-monospace, monospace; padding: 6px 10px; border-radius: var(--radius-pill); }
+.summary { color: var(--color-muted); margin: var(--space-xs) 0 var(--space-sm); }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; padding: 0; margin: 0 0 var(--space-lg); }
+.chips li { border: 1px solid var(--color-edge); border-radius: var(--radius-pill); padding: 4px 10px; font: 0.75rem ui-monospace, monospace; color: var(--color-ink); }
+
+.example { border: 1px solid var(--color-rule); border-radius: var(--radius-card); padding: var(--space-md); margin-bottom: var(--space-md); background: color-mix(in oklab, var(--color-paper) 92%, white); }
+.exampleHead { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-xs); align-items: baseline; }
+.exampleHead h3 { margin: 0; font-size: var(--text-title); }
+.where { font: 0.75rem ui-monospace, monospace; color: var(--color-muted); }
+.note { color: var(--color-muted); font-size: var(--text-sm); margin: 6px 0 var(--space-sm); }
+
+.code { margin: 0; padding: var(--space-md); overflow-x: auto; background: #06040b; border: 1px solid var(--color-rule); border-radius: 10px; font: 0.8125rem/1.65 ui-monospace, "SF Mono", Menlo, monospace; color: var(--color-ink); tab-size: 2; }
+.kw { color: var(--color-accent); font-weight: 600; }
+.fn { color: #7ee8cb; }
+.st { color: #f5c97a; }
+.pm { color: #ff8fa3; font-weight: 700; }
+.cm { color: #6f6586; font-style: italic; }
+
+.result { display: flex; gap: var(--space-sm); align-items: baseline; margin: var(--space-sm) 0 0; font-size: var(--text-sm); color: var(--color-success); }
+.result span { font: 700 0.68rem/1 ui-monospace, monospace; text-transform: uppercase; letter-spacing: 0.1em; border: 1px solid currentColor; border-radius: var(--radius-pill); padding: 3px 8px; flex: none; }
+
+@media (max-width: 52rem) {
+  .layout { grid-template-columns: 1fr; gap: var(--space-lg); }
+  .toc { position: static; display: flex; flex-wrap: wrap; }
+}
+
+.erd { margin: 0 0 var(--space-xl); }
+.erd > svg { width: 100%; height: auto; display: block; border: 1px solid var(--color-rule); border-radius: var(--radius-card); background: #06040b; }
+.erdLines line { stroke: var(--color-muted); stroke-width: 1.4; }
+.erdLines .erdDashed, .erdDashed { stroke-dasharray: 6 4; }
+.erdCard { fill: var(--color-success); font: 700 16px ui-monospace, monospace; text-anchor: middle; }
+.erdShape { fill: color-mix(in oklab, var(--color-accent) 12%, #06040b); stroke: var(--color-accent); stroke-width: 1.4; }
+.erdRel { fill: color-mix(in oklab, var(--color-success) 14%, #06040b); stroke: var(--color-success); stroke-width: 1.6; }
+.erdEntity { fill: color-mix(in oklab, var(--color-accent) 30%, #06040b); stroke: var(--color-focus); stroke-width: 1.8; }
+.erdText { fill: var(--color-ink); font: 12.5px ui-monospace, monospace; text-anchor: middle; }
+.erdTextBold { fill: var(--color-ink); font: 700 16px ui-monospace, monospace; text-anchor: middle; }
+.erdKey { text-decoration: underline; }
+.erdUnique { text-decoration: underline dotted; }
+.erdPartial { text-decoration: underline dashed; }
+.erdKeyLine { stroke: var(--color-ink); stroke-width: 1.4; }
+.legend { display: flex; flex-wrap: wrap; gap: var(--space-xs) var(--space-lg); margin-top: var(--space-sm); font-size: var(--text-xs); color: var(--color-muted); }
+.legend span { display: inline-flex; align-items: center; gap: 8px; }
+.legend svg .erdShape, .legend svg .erdRel, .legend svg .erdEntity { stroke-width: 1.4; }
+.erdSection { scroll-margin-top: 5rem; margin-bottom: var(--space-xl); }
+.erdCardKey { color: var(--color-success); font-family: ui-monospace, monospace; }

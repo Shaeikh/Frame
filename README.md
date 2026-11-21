@@ -113,7 +113,11 @@ app/
   actions.ts          server actions (rate, watchlist, auth)
 db/
   schema.sql          tables, keys and indexes
-  queries.ts          all SQL
+  queries.ts          all SQL the app runs
+  procedures.sql      stored procedure
+  triggers.sql        trigger
+  tcl.sql, dcl.sql    transaction and access-control examples
+  QUERY-TREE.md       every query type used (also served at /query-tree)
   seed.ts             TMDB import
 ```
 
